@@ -28,4 +28,4 @@ class UserRead(SQLModel):
 
 # avoid circular import
 from models.book import Book
-User.model__rebuild()
+User.model_rebuild()

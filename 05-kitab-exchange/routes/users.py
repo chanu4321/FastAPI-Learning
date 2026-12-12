@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session, select
 from database import get_session
 from models.user import User, UserCreate, UserRead
-from auth import verify_api_key, API_KEY
+from auth import verify_api_key
 
 router = APIRouter(prefix="/users", tags=["users"])
 
@@ -12,9 +12,6 @@ def create_user(
     session: Session = Depends(get_session),
     api_key: str = Depends(verify_api_key)
 ):
-    # assignment: match the api key with env
-    if api_key != API_KEY:
-        raise HTTPException(status_code=401, detail="Invalid API Key")
 
     existing_user = session.exec(
         select(User).where(User.email == user_data.email)

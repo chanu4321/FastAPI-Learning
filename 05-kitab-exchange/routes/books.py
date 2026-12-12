@@ -31,8 +31,6 @@ def create_book(
     session: Session = Depends(get_session),
     api_key: str = Depends(verify_api_key)
 ):
-    if api_key != API_KEY:
-        raise HTTPException(status_code=401, detail="Invalid API key")
     
     book = Book.model_validate(book_data)
     session.add(book)
@@ -47,8 +45,6 @@ def update_book(
     session: Session = Depends(get_session),
     api_key: str = Depends(verify_api_key)
 ):
-    if api_key != API_KEY:
-        raise HTTPException(status_code=401, detail="Invalid API key")
     
     book = session.get(Book, book_id)
     if not book:
@@ -69,9 +65,7 @@ def mark_book_as_sold(
     session: Session = Depends(get_session),
     api_key: str = Depends(verify_api_key)
 ):
-    if api_key != API_KEY:
-        raise HTTPException(status_code=401, detail="Invalid API key")
-    
+  
     book = session.get(Book, book_id)
     if not book:
         raise HTTPException(status_code=404, detail="Book not found")

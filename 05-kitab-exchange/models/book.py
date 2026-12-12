@@ -32,4 +32,4 @@ class BookUpdate(SQLModel):
     price: Optional[int] = None
 
 from models.user import User
-Book.model__rebuild()
+Book.model_rebuild()

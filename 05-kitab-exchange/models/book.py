@@ -28,5 +28,8 @@ class BookRead(SQLModel):
     is_sold: bool
     user_id: int
 
+class BookUpdate(SQLModel):
+    price: Optional[int] = None
+
 from models.user import User
 Book.model__rebuild()

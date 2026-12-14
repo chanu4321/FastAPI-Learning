@@ -7,11 +7,8 @@
 		"dockerfile": "Dockerfile"
 	},
 	"features": {
-		"ghcr.io/devcontainers/features/python:1": {
-			"installTools": true,
-			"enableShared": true,
-			"version": "3.12"
-		}
+		"ghcr.io/devcontainers/features/python:1": {},
+		"ghcr.io/devcontainers/features/docker-in-docker:4": {}
 	}
 
 	// Features to add to the dev container. More info: https://containers.dev/features.

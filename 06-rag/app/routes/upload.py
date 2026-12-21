@@ -48,7 +48,7 @@ def upload(pdf: UploadFile):
         vector_store = QdrantVectorStore.from_documents(
         documents=chunks,
         embedding=embedding_model,
-        collection_name="sample_collection_2",
+        collection_name="sample_collection",
         url="http://localhost:6333"
     )
     finally:

@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from langchain_openai import OpenAIEmbeddings
 from langchain_qdrant import QdrantVectorStore
 from openai import OpenAI
@@ -26,16 +26,21 @@ embedding_model = OpenAIEmbeddings(
 )
 
 # Vector DB
-vector_db = QdrantVectorStore.from_existing_collection(
-    collection_name="sample_collection",
-    embedding=embedding_model,
-    url="http://localhost:6333"
-)
-
+def get_vector_db():
+    try:
+        vector_db = QdrantVectorStore.from_existing_collection(
+        collection_name="sample_collection",
+        embedding=embedding_model,
+        url="http://localhost:6333"
+        )
+    except Exception:
+        raise HTTPException(status_code=403, detail="No documents indexed yet, or Qdrant isn't running.")
+    return vector_db
 
 @router.post("/")
 def query(question: str):
     """This function handles the query endpoint. It takes a question as input and returns a response."""
+    vector_db = get_vector_db()
     search_results = vector_db.similarity_search(query=question)
 
     context = "".join(
